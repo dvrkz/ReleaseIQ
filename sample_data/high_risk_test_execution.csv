@@ -1,0 +1,31 @@
+Test_Case_ID,Test_Scenario,Module,Status,Priority
+TC-001,Login with valid username and password opens the dashboard,Authentication,Passed,Critical
+TC-002,Login is locked after five consecutive failed attempts,Authentication,Passed,High
+TC-003,Two-factor OTP is accepted only within its validity window,Authentication,Passed,Critical
+TC-004,Password reset link expires after 30 minutes,Authentication,Failed,High
+TC-005,Session ends after 15 minutes of inactivity,Authentication,Passed,Medium
+TC-006,Logout invalidates the session token,Authentication,Passed,High
+TC-007,Card payment to a registered merchant returns an approval code,Payments,Passed,Critical
+TC-008,Payment is declined when the available balance is insufficient,Payments,Passed,High
+TC-009,Recurring monthly bill payment is created on the chosen date,Payments,Passed,Medium
+TC-010,Payment reversal is accepted within the same-day cut-off,Payments,Blocked,High
+TC-011,Foreign-currency payment uses the published daily exchange rate,Payments,Passed,High
+TC-012,Merchant refund is credited back to the original card,Payments,Passed,Medium
+TC-013,Ledger balance matches the account balance after posting,Accounts,Passed,Critical
+TC-014,Monthly statement is generated for the selected period,Accounts,Failed,Medium
+TC-015,Account opening requires completed KYC verification,Accounts,Passed,Critical
+TC-016,Account is flagged dormant after 12 months without activity,Accounts,Passed,Low
+TC-017,Daily interest accrual is calculated on the closing balance,Accounts,Passed,High
+TC-018,Account closure is blocked while the balance is non-zero,Accounts,Passed,High
+TC-019,Transfer between own accounts posts immediately,Fund Transfer,Passed,Critical
+TC-020,Transfer above the daily limit requires supervisor approval,Fund Transfer,Blocked,High
+TC-021,Transfer to a new beneficiary waits out the cooling-off period,Fund Transfer,Failed,High
+TC-022,Duplicate transfer request within 60 seconds is blocked,Fund Transfer,Passed,Critical
+TC-023,International wire fee is shown before confirmation,Fund Transfer,Passed,Medium
+TC-024,Failed transfer restores the source account balance,Fund Transfer,Passed,Critical
+TC-025,Changing the registered email sends a verification link,Profile Management,Passed,Medium
+TC-026,Mobile number change requires a one-time password,Profile Management,Blocked,High
+TC-027,Profile photo larger than 5 MB is rejected,Profile Management,Passed,Low
+TC-028,Address change updates the statement delivery address,Profile Management,Passed,Medium
+TC-029,Marketing consent preference is saved after update,Profile Management,Passed,Low
+TC-030,Name change requires an uploaded supporting document,Profile Management,Passed,Medium

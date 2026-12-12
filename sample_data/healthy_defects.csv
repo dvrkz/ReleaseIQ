@@ -1,0 +1,11 @@
+Defect_ID,Description,Module,Severity,Status
+DEF-001,Session token is not cleared on logout in Safari,Authentication,High,Open
+DEF-002,Statement PDF footer shows the wrong page count,Accounts,Medium,Open
+DEF-003,Profile photo preview renders slowly on mobile,Profile Management,Low,Open
+DEF-004,Recurring payment email uses the old date format,Payments,Low,Closed
+DEF-005,Login error message is not translated for French locale,Authentication,Medium,Closed
+DEF-006,Interest rounding differs by 0.01 at month end,Accounts,High,Closed
+DEF-007,Transfer confirmation screen omits the reference number,Fund Transfer,Medium,Closed
+DEF-008,Address change does not refresh the profile header,Profile Management,Low,Closed
+DEF-009,Merchant refund notice shows a duplicated line,Payments,Low,Open
+DEF-010,Beneficiary name truncates after 30 characters,Fund Transfer,Medium,Closed

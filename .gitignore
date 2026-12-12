@@ -1,0 +1,43 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Local outputs
+outputs/
+
+# Temporary reports
+ReleaseIQ_Report_*.pdf
+reports/
+*.tmp
+
+# Gradio cache
+.gradio/
+
+# Logs
+*.log
+
+# VS Code editor settings
+.vscode/
+
+# Local Claude settings (shared .claude/settings.json and skills stay tracked)
+.claude/settings.local.json
+
+# Credentials and tokens
+credentials*
+*credentials*.json
+*token*.json
+secrets.*
+*.pem
+*.key
+*.p12
+*.pfx
+.netrc

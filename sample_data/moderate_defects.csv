@@ -1,0 +1,13 @@
+Defect_ID,Description,Module,Severity,Status
+DEF-001,OTP is accepted for 90 seconds after it expires,Authentication,High,Open
+DEF-002,Lockout counter is not reset after a successful login,Authentication,High,Open
+DEF-003,Bill payment to a registered biller posts one day late,Payments,High,Open
+DEF-004,Foreign-currency payment uses the previous day's rate,Payments,High,Open
+DEF-005,Dormant flag is set after 11 months instead of 12,Accounts,Medium,Open
+DEF-006,Cooling-off period is skipped for returning beneficiaries,Fund Transfer,High,Closed
+DEF-007,Transfer fee label shows the wrong currency code,Fund Transfer,Low,Open
+DEF-008,Mobile number change accepts an unverified number,Profile Management,Medium,Open
+DEF-009,Statement address updates only at the next cycle,Profile Management,Medium,Closed
+DEF-010,Balance widget shows a stale value after refresh,Accounts,Medium,Closed
+DEF-011,International wire fee rounds down instead of up,Fund Transfer,Low,Open
+DEF-012,Payment reversal is accepted after the cut-off,Payments,Critical,Closed

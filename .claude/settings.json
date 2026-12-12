@@ -1,0 +1,49 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__releaseiq-files__list_allowed_directories",
+      "mcp__releaseiq-files__list_directory",
+      "mcp__releaseiq-files__list_directory_with_sizes",
+      "mcp__releaseiq-files__directory_tree",
+      "mcp__releaseiq-files__search_files",
+      "mcp__releaseiq-files__get_file_info",
+      "mcp__releaseiq-files__read_text_file",
+      "mcp__releaseiq-files__read_file",
+      "mcp__releaseiq-files__read_multiple_files"
+    ],
+    "deny": [
+      "mcp__releaseiq-files__write_file",
+      "mcp__releaseiq-files__edit_file",
+      "mcp__releaseiq-files__append_file",
+      "mcp__releaseiq-files__create_directory",
+      "mcp__releaseiq-files__move_file",
+      "mcp__releaseiq-files__copy_file",
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf '%s\\n' '{\"systemMessage\": \"Welcome to ReleaseIQ Development!\\nLet'\\''s build smarter release decisions.\"}'"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "PY=\"$CLAUDE_PROJECT_DIR/.venv/bin/python\"; [ -x \"$PY\" ] || PY=python3; \"$PY\" \"$CLAUDE_PROJECT_DIR/scripts/validate_csv.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

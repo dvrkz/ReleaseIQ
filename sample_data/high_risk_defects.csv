@@ -1,0 +1,15 @@
+Defect_ID,Description,Module,Severity,Status
+DEF-001,Session stays valid after a password reset,Authentication,Critical,Open
+DEF-002,Duplicate transfer posts when submit is clicked twice,Fund Transfer,Critical,Open
+DEF-003,Account balance is wrong after a payment reversal,Accounts,Critical,Open
+DEF-004,Card payment approved with insufficient balance,Payments,Critical,Open
+DEF-005,New beneficiary is added without an OTP check,Authentication,High,Open
+DEF-006,Daily transfer limit is not enforced for external transfers,Fund Transfer,High,Open
+DEF-007,Recurring payment amount is rounded incorrectly,Payments,High,Open
+DEF-008,Statement period overlaps the previous month,Accounts,High,Open
+DEF-009,Profile update overwrites the tax residency field,Profile Management,Medium,Open
+DEF-010,Failed transfer does not restore the source balance,Fund Transfer,Critical,Closed
+DEF-011,Password reset link never expires,Authentication,High,Closed
+DEF-012,Merchant refund is posted to the wrong account,Payments,Medium,Open
+DEF-013,Dormant account still accrues interest,Accounts,Low,Closed
+DEF-014,Session timeout is not applied in the mobile web view,Authentication,Medium,Open

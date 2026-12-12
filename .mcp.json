@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "releaseiq-files": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem@2.4.3",
+        "--read-only",
+        "/home/labuser/Desktop/pwc-cc/project/ReleaseIQ/sample_data"
+      ]
+    }
+  }
+}
