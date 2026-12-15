@@ -104,7 +104,6 @@ def test_build_app_tab_labels():
         "Release Analysis",
         "Release Dashboard",
         "AI Risk Insights",
-        "Historical Defect Intelligence",
         "Release Report",
         "Demo Data Generator",
     ]

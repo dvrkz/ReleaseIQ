@@ -23,7 +23,6 @@ It is a capstone demonstration tool. It processes uploads in memory or temporary
 | Upload, validation, metrics, rule engine, dashboard | Implemented |
 | AI risk insights (OpenRouter) | Implemented, optional |
 | PDF release report | Implemented |
-| Historical Defect Intelligence tab | Placeholder ("coming soon") |
 | Demo Data Generator tab | Implemented (deterministic synthetic data; optional AI wording) |
 | Historical RAG / vector search | Deferred: not implemented; out of v1 scope (`prd.md` §7) |
 | Gmail MCP | Not implemented |
@@ -76,7 +75,7 @@ python app.py
 
 Open **http://127.0.0.1:7860** in a browser. The app binds to localhost only.
 
-The interface has six tabs: Release Analysis, Release Dashboard, AI Risk Insights, Historical Defect Intelligence, Release Report, and Demo Data Generator.
+The interface has five tabs: Release Analysis, Release Dashboard, AI Risk Insights, Release Report, and Demo Data Generator.
 
 ## Usage
 
@@ -180,7 +179,7 @@ These files support development in Claude Code. They are not needed to run the a
 - No Jira or other issue-tracker integration.
 - No persistent storage and no release comparison across versions.
 - AI output depends on the chosen model and is advisory only.
-- The Historical Defect Intelligence tab is a placeholder. Historical RAG / vector search is deferred and not implemented.
+- Historical Defect Intelligence has no UI tab. Historical RAG / vector search is deferred and not implemented.
 - No GitHub Actions CI workflow yet. Run `pytest -q` locally.
 - Demo Data Generator AI wording is optional and limited to test scenario and defect description text.
 

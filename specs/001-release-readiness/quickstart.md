@@ -23,14 +23,13 @@ Expected: all tests pass. AI tests use mocked responses, so they run offline.
 python app.py
 ```
 
-Expected: the terminal shows a local URL (http://127.0.0.1:7860). Open it in a browser. Six tabs
-appear: Release Analysis, Release Dashboard, AI Risk Insights, Historical Defect Intelligence,
-Release Report, Demo Data Generator.
+Expected: the terminal shows a local URL (http://127.0.0.1:7860). Open it in a browser. Five tabs
+appear: Release Analysis, Release Dashboard, AI Risk Insights, Release Report, Demo Data Generator.
 
 ### Demo Data Generator (optional)
 
 Open the Demo Data Generator tab, choose a scenario, keep the default sizes, and click Generate Demo Data.
-Optionally tick Generate with AI (needs an OpenRouter key; otherwise a fallback message appears and the Python data is used). Download both CSVs and upload them on Release Analysis. Healthy normally gives GO, Moderate Risk usually
+Optionally tick Generate with AI (needs an OpenRouter key; otherwise a fallback message appears and the Python data is used). Download both CSVs and upload them on the Release Analysis tab. Healthy normally gives GO, Moderate Risk usually
 CONDITIONAL GO, and High Risk NO-GO. Clicking again gives different data.
 
 ## 3. Scenario A – GO

@@ -90,15 +90,6 @@ def _list_box(title: str, items: list[str], css_class: str) -> str:
     return f"<div class='riq-box {css_class}'><b>{_esc(title)}</b><ul>{rows}</ul></div>"
 
 
-def coming_soon(feature: str, detail: str) -> str:
-    return (
-        "<div class='riq-box riq-coming'>"
-        f"<h2>{_esc(feature)}</h2>"
-        "<p><b>Coming Soon</b></p>"
-        f"<p>{_esc(detail)}</p></div>"
-    )
-
-
 def _read_upload(path, label: str, errors: list[str]):
     try:
         return load_table(path, label)
@@ -507,8 +498,6 @@ def build_app() -> gr.Blocks:
                 ai_out = gr.HTML(AI_IDLE_HTML)
                 with gr.Accordion("View Detailed Evidence", open=False):
                     ai_detail_out = gr.HTML(AI_DETAIL_IDLE)
-            with gr.Tab("Historical Defect Intelligence"):
-                gr.HTML(coming_soon("Historical Defect Intelligence", "Similar historical defect search will appear here."))
             with gr.Tab("Release Report"):
                 gr.HTML(
                     "<div class='riq-box'>Create a PDF from the current analysis. It reuses the calculated "
