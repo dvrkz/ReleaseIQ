@@ -314,7 +314,7 @@ def _analysis(tmp_path, tests_df, defects_df):
     return app.run_release_analysis("Sample Banking", "2.0.0", "2027-01-15", tests, defects, 95, 0, 2, 0)
 
 
-STATE, AI_PANEL, AI_STATE, REPORT_FILE, REPORT_STATUS = 9, 10, 11, 12, 13
+STATE, AI_PANEL, AI_DETAIL, AI_STATE, REPORT_FILE, REPORT_STATUS = 9, 10, 11, 12, 13, 14
 
 
 def test_release_report_tab_is_no_longer_a_placeholder():
@@ -368,7 +368,7 @@ def test_ai_button_stores_the_validated_result_for_the_report(monkeypatch, tmp_p
     monkeypatch.setattr(app, "analyze_release_risk", lambda summary: stored)
     state = _analysis(tmp_path, nogo_test_df, nogo_defect_df)[STATE]
 
-    panel, ai_result, report_file, report_status = app.run_ai_insights(state)
+    panel, _, ai_result, report_file, report_status = app.run_ai_insights(state)
 
     assert "Executive summary: release is not ready." in panel
     assert ai_result is stored
@@ -385,7 +385,7 @@ def test_ai_failure_is_stored_and_shown_in_the_report(monkeypatch, tmp_path, nog
     monkeypatch.setattr(app, "analyze_release_risk", lambda summary: failed_result())
     state = _analysis(tmp_path, nogo_test_df, nogo_defect_df)[STATE]
 
-    _, ai_result, _, _ = app.run_ai_insights(state)
+    _, _, ai_result, _, _ = app.run_ai_insights(state)
     path, _ = app.generate_pdf_report(state, ai_result)
 
     assert ai_result.status == "error"
@@ -399,14 +399,14 @@ def test_summary_failure_is_stored_as_a_failure_not_as_missing(monkeypatch, tmp_
     monkeypatch.setattr(app, "build_ai_summary", broken)
     state = _analysis(tmp_path, nogo_test_df, nogo_defect_df)[STATE]
 
-    panel, ai_result, _, _ = app.run_ai_insights(state)
+    panel, _, ai_result, _, _ = app.run_ai_insights(state)
 
     assert "could not be prepared" in panel
     assert report.ai_report_status(ai_result) == report.AI_FAILED
 
 
 def test_ai_button_without_analysis_stores_nothing():
-    panel, ai_result, report_file, _ = app.run_ai_insights(None)
+    panel, _, ai_result, report_file, _ = app.run_ai_insights(None)
 
     assert panel == app.AI_IDLE_HTML
     assert ai_result is None and report_file is None

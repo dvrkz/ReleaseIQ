@@ -18,6 +18,7 @@ STATUS, SUMMARY, DECISION = 0, 1, 2
 FIGURES = slice(5, 9)
 STATE = 9
 AI_PANEL = 10
+AI_DETAIL = 11
 
 
 def _run(test_file, defect_file):
@@ -115,7 +116,7 @@ def test_analyze_button_outputs_match_return_shape():
     handlers = [f for f in demo.fns.values() if f.fn is app.run_release_analysis]
 
     assert len(handlers) == 1
-    assert len(handlers[0].outputs) == 14  # + stored AI result, PDF file, report status
+    assert len(handlers[0].outputs) == 15  # + AI detail panel, stored AI result, PDF file, report status
 
 
 # ---- T033: AI Risk Insights panel ------------------------------------------
@@ -143,14 +144,53 @@ def _analysed_state(tmp_path, go_test_df, go_defect_df):
     return _run(_tests_csv(tmp_path, go_test_df), _defect_csv(tmp_path, go_defect_df))[STATE]
 
 
-def test_ai_rendering():
-    html = app.render_ai_result(_ok_result(dropped=2))
+def test_ai_main_view_has_four_plain_sections():
+    main = app.render_ai_result(_ok_result(dropped=2))
 
-    for expected in ("AI-generated", "advisory", "Hypothesis", "Confirmed", "Executive summary",
-                     "Overall risk explanation", "High-risk modules", "Release blockers",
-                     "Defect patterns", "Recommended actions", "Supporting evidence",
-                     "Blocker text.", "DEF-001", "2 AI item(s) were removed"):
-        assert expected in html
+    for expected in ("AI-generated", "advisory", "1. Release summary", "2. Key risks",
+                     "3. AI findings", "4. Recommended actions", "Executive summary text.",
+                     "Blocker text.", "Hypothesis", "View Detailed Evidence"):
+        assert expected in main
+    assert main.count("AI-generated") == 1  # one advisory notice only
+
+
+def test_ai_detail_keeps_full_evidence():
+    detail = app.render_ai_detail(_ok_result(dropped=2))
+
+    for expected in ("Overall risk explanation", "Overall risk explanation text.", "High-risk modules",
+                     "Release blockers", "Defect patterns", "Recommended actions", "Retesting priorities",
+                     "Supporting evidence", "DEF-001", "2 AI item(s) were removed"):
+        assert expected in detail
+
+
+def test_main_view_hides_ids_and_shows_three_risks():
+    blockers = [{"text": f"Blocker {n} DEF-00{n} needs work.", "type": "confirmed", "evidence": [f"DEF-00{n}"]}
+                for n in range(1, 5)]
+    result = AIResult(status="ok", sections=dict(AI_SECTIONS, top_release_blockers=blockers,
+                                                 high_risk_modules=[]))
+
+    main = app.render_ai_result(result)
+
+    assert "Blocker 3 needs work." in main and "Blocker 4" not in main
+    assert "DEF-00" not in main
+    assert "DEF-001" in app.render_ai_detail(result)
+
+
+def test_release_summary_shows_decision_and_metrics(tmp_path, go_test_df, go_defect_df):
+    state = _analysed_state(tmp_path, go_test_df, go_defect_df)
+
+    main = app.render_ai_result(_ok_result(), state)
+
+    for expected in ("GO", "Pass rate", "Failed tests", "Blocked tests", "Open critical defects"):
+        assert expected in main
+
+
+def test_detailed_evidence_is_a_closed_accordion():
+    demo = app.build_app()
+
+    accordions = [b for b in demo.blocks.values() if isinstance(b, gr.Accordion)]
+
+    assert any(a.label == "View Detailed Evidence" and a.open is False for a in accordions)
 
 
 def test_ai_rendering_escapes_html():
@@ -215,7 +255,7 @@ def test_ai_handler_writes_only_the_ai_panel():
 
     assert len(handler) == 1
     # AI panel, stored AI result, cleared PDF and report status; dashboard and decision are not outputs.
-    assert len(handler[0].outputs) == 4
+    assert len(handler[0].outputs) == 5  # main view, detail, stored result, PDF file, report status
     assert len(handler[0].inputs) == 1
 
 
@@ -238,6 +278,7 @@ def test_new_analysis_clears_stale_insights(monkeypatch, tmp_path, go_test_df, g
 
     for result in (second, failed):
         assert result[AI_PANEL] == app.AI_IDLE_HTML
+        assert result[AI_DETAIL] == app.AI_DETAIL_IDLE
         assert "Executive summary text." not in result[AI_PANEL]
 
 

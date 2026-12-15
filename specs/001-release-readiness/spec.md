@@ -186,6 +186,18 @@ The engineer can use the application without fear that bad input or an external 
 - **FR-024**: The report MUST reuse the stored analysis and the stored, validated AI result. It MUST NOT recalculate metrics or the decision and MUST NOT call the AI service.
 - **FR-025**: The report MUST state clearly whether AI insights were generated (labelled AI-generated and advisory), were not generated, or failed (showing the failure message). It MUST NOT invent AI content.
 - **FR-026**: A new analysis MUST clear the stored AI result and any previous PDF, and generating new AI insights MUST clear any previous PDF. The PDF MUST be built in memory and written only to a private temporary folder outside the project folder; report content MUST NOT be logged.
+- **FR-027**: The Demo Data Generator tab MUST let the user choose a scenario (Healthy, Moderate Risk, High Risk, Random), the number of test cases and the number of defects, and MUST offer a Generate Demo Data button, a status message, and downloads for a Test Execution CSV and a Defect Report CSV.
+- **FR-028**: Generated files MUST use the existing test and defect schemas, MUST pass the existing validators with no errors or warnings, MUST have unique IDs, MUST contain exactly the requested row counts, and MUST use module names that appear in both files.
+- **FR-029**: Scenarios MUST differ in risk: Healthy has mostly passing tests and few serious open defects; Moderate Risk has some failures and moderate defect exposure; High Risk has more failures and open Critical and High defects; Random picks one of these three. The release decision for the data is still calculated only by the existing rule engine.
+- **FR-030**: Each generation MUST use a fresh internal random seed so repeated clicks give different data. The generator MUST accept an optional fixed seed for tests and reproducibility (same seed, same data). The UI MUST NOT show a seed field or display the seed.
+- **FR-031**: Generated data MUST be clearly labelled SYNTHETIC DEMO DATA (status message, tab notice and file names), MUST be fictional, and MUST NOT use real customer or production data.
+- **FR-032**: CSV files MUST be written only to a new private temporary folder outside the project folder, MUST have unique file names, and MUST NOT be written to `sample_data/` or overwrite any existing dataset. Generated content MUST NOT be logged.
+- **FR-033**: Generation MUST NOT call OpenRouter or any network service unless the user ticks Generate with AI (FR-034), and requested sizes MUST be validated (1 to 500 test cases, 1 to 300 defects) with a readable error when invalid.
+- **FR-034**: The Demo Data Generator tab MUST offer an unticked-by-default "Generate with AI (optional)" checkbox. The Python dataset MUST be generated first; when ticked, OpenRouter MAY only rewrite `Test_Scenario` and defect `Description` text. Row counts, IDs, modules, test statuses, priorities, defect severities, defect statuses and the scenario profile MUST come only from Python.
+- **FR-035**: The AI request MUST reuse the existing OpenRouter transport (`call_openrouter`), MUST contain only synthetic IDs, module names and priorities or severities (never uploaded reports or existing wording), and MUST be bounded: at most 25 test scenarios and 25 defect descriptions per generation, at most 1500 output tokens, text of 8 to 110 characters, and the existing 60-second timeout.
+- **FR-036**: Every AI reply MUST be validated before any CSV is written: valid JSON, only requested IDs, text only, no emails or links, control characters removed, length capped. Spreadsheet formula injection MUST be neutralised by removing leading `=`, `+`, `-`, `@`, tab, carriage return and space. Items that fail keep the Python text. The enriched tables MUST still pass the existing validators with no errors or warnings, otherwise the AI result is discarded. The written CSV files MUST also be re-read with the existing `load_table` and validators before they are offered for download; if they fail, they are deleted and the Python dataset is used. The app MUST NOT duplicate validation rules and MUST NOT run or trigger Claude Code hooks.
+- **FR-037**: If the key is missing or rejected, the request times out or fails, or the reply is invalid, the Python-generated dataset MUST be used and a clear "AI enrichment unavailable" message MUST be shown. Downloads MUST still work. AI-worded data MUST be labelled AI-generated and synthetic, and neither the key, prompts nor AI content MUST be logged.
+- **FR-038**: AI wording MUST NOT change release metrics or the Go / Conditional Go / No-Go decision for the same dataset.
 
 ### Key Entities
 
@@ -214,12 +226,13 @@ The engineer can use the application without fear that bad input or an external 
 - Test and defect reports are supplied in a single sheet or CSV file each; the first sheet is read for Excel files.
 - Demonstration data is synthetic. Users supply their own reports for real analyses.
 - Only one release is analysed at a time; no history is kept between runs.
-- Historical defect matching and demo data generation are not part of this specification and will be specified separately.
+- Historical defect matching is not part of this specification and will be specified separately.
 - A downloadable PDF release report is part of this specification (FR-023 to FR-026, approved amendment). It only formats results that already exist.
+- The Demo Data Generator is part of this specification (FR-027 to FR-033 for the deterministic Phase 1, FR-034 to FR-038 for the optional AI wording of Phase 2). AI never creates or changes counts, IDs, modules, statuses, severities, priorities or decisions.
 
 ## Out of Scope
 
-- Advanced retrieval-augmented search of historical defects
+- Advanced retrieval-augmented search of historical defects (historical RAG is deferred and not implemented)
 - Jira or other issue-tracker integration
 - Release comparison across versions
 - Cloud deployment or public sharing

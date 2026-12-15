@@ -26,6 +26,20 @@ DEFAULT_MAX_CRITICAL = 0
 DEFAULT_MAX_HIGH = 2
 DEFAULT_MAX_BLOCKED = 0
 
+# ---- Demo Data Generator (synthetic only, no AI in Phase 1) --------------
+DEMO_MIN_ROWS = 1
+DEMO_DEFAULT_TEST_ROWS = 30
+DEMO_MAX_TEST_ROWS = 500
+DEMO_DEFAULT_DEFECT_ROWS = 12
+DEMO_MAX_DEFECT_ROWS = 300
+
+# ---- Demo Data Generator: optional AI enrichment (Phase 2) ---------------
+AI_DEMO_MAX_ITEMS = 25  # at most this many test scenarios and this many defect descriptions are enriched
+AI_DEMO_MAX_OUTPUT_TOKENS = 1500
+AI_DEMO_TEXT_MAX_CHARS = 110
+AI_DEMO_MIN_TEXT_CHARS = 8
+AI_DEMO_TEMPERATURE = 0.9  # higher than risk insights so repeated generations read differently
+
 # ---- RAG -----------------------------------------------------------------
 EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
 DEFAULT_SIMILARITY_THRESHOLD = 0.45

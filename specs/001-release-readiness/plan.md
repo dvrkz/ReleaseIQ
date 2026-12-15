@@ -33,6 +33,14 @@ Gaps found:
 5. `run_release_analysis` lives in `app.py`. Keep it there and test it by import, so working code
    is not rewritten.
 
+Status update (2026-12-12), checked against the code:
+
+- Gaps 1 and 2 are resolved: 277 tests in 12 files pass; `requirements.txt` has `gradio>=6.33,<7`.
+- Gap 3 is resolved: `sentence-transformers` is absent; `reportlab>=4.2,<6` is present for the approved PDF amendment.
+- Gap 4 is partly resolved: `.gitignore`, `.env.example`, `README.md`, `src/charts.py`, `src/ai_analyzer.py` and `tests/` exist.
+  `.github/workflows/ci.yml` still does not exist, so CI is not implemented.
+- Gap 5 still holds: `run_release_analysis` is in `app.py`.
+
 ## Technical Context
 
 **Language/Version**: Python 3.11+ (verified locally on 3.14)
@@ -158,3 +166,34 @@ still passes: no database or extra framework. Design:
   Release Report tab has a Generate PDF Report button, a status message and a `gr.File`. A new analysis
   clears the stored AI result and PDF.
 
+## Amendment: Demo Data Generator, Phase 1 (approved)
+
+Replaces the Demo Data Generator "Coming Soon" tab. No new dependency; Principle V still passes (no database,
+no extra framework) and Principle IV is unchanged (decisions come only from `risk_engine.py`). Design:
+
+- `src/demo_generator.py`: `generate_demo_data(scenario, test_count, defect_count, seed=None)` builds
+  pandas tables with `random.Random(seed)`; a fresh `secrets` seed is drawn when no seed is given.
+  Profiles (Healthy, Moderate Risk, High Risk) set test-status, severity and open-rate weights, with
+  per-generation jitter. Random picks a profile. Defects use only modules present in the test table.
+  `create_demo_files` writes unique `SYNTHETIC_DEMO_*.csv` files into a private `tempfile.mkdtemp` folder
+  outside the project (removed on exit). `validate_request` bounds the sizes (limits in `src/config.py`).
+- `app.py`: scenario dropdown, two number inputs, Generate Demo Data button, status HTML, two `gr.File`
+  downloads. There is no seed field and the seed is never shown.
+- Not changed: `risk_engine.py`, `release_analyzer.py`, `data_validator.py`, the report, hooks, skills, MCP.
+
+## Amendment: Demo Data Generator, Phase 2 optional AI wording (approved)
+
+No new dependency. Principles III and IV hold: AI only words text and Python owns every number and decision.
+
+- `src/demo_generator.py`: `enrich_with_ai(dataset, settings)` runs after the Python dataset exists. It sends only
+  `{id, module, priority|severity}` for the first 25 rows of each table through the existing `call_openrouter`, then
+  `sanitize_ai_text` validates each reply item (formula leaders stripped, control characters removed, length capped,
+  no emails or links). Only `Test_Scenario` and `Description` can change. The result is re-checked with the existing
+  validators; any problem returns the unchanged Python dataset and an "AI enrichment unavailable" message.
+  `create_demo_files(..., use_ai=False)` is the single entry point. `csv_files_valid` then re-reads the written
+  files with `load_table` and the same validators (what `scripts/validate_csv.py` uses) before download; failure
+  deletes them and falls back to the Python dataset. The hook, its settings and `scripts/` are unchanged and never run by the app.
+- `src/ai_analyzer.py`: `call_openrouter` gains optional `max_tokens` and `temperature` (defaults unchanged).
+- `src/config.py`: `AI_DEMO_*` limits (25 items per table, 1500 output tokens, 8 to 110 characters, temperature 0.9).
+- `app.py`: a "Generate with AI (optional)" checkbox, default off; fallback shows as a warning box.
+- Tests: `tests/test_demo_generator_ai.py` mocks the HTTP layer and blocks any real request.

@@ -27,24 +27,33 @@ Expected: the terminal shows a local URL (http://127.0.0.1:7860). Open it in a b
 appear: Release Analysis, Release Dashboard, AI Risk Insights, Historical Defect Intelligence,
 Release Report, Demo Data Generator.
 
+### Demo Data Generator (optional)
+
+Open the Demo Data Generator tab, choose a scenario, keep the default sizes, and click Generate Demo Data.
+Optionally tick Generate with AI (needs an OpenRouter key; otherwise a fallback message appears and the Python data is used). Download both CSVs and upload them on Release Analysis. Healthy normally gives GO, Moderate Risk usually
+CONDITIONAL GO, and High Risk NO-GO. Clicking again gives different data.
+
 ## 3. Scenario A – GO
 
 1. Release Analysis: project "Sample Banking", version "2.0.0", date "2027-01-15".
-2. Upload `sample_data/go_test_execution.csv` and `sample_data/go_current_defects.csv`.
+2. Upload `sample_data/healthy_test_execution.csv` and `sample_data/healthy_defects.csv`.
 3. Click Analyze Release.
 
-Expected: total 20 tests, passed 19, failed 1, pass percentage 95.0%, recommendation **GO**
-(see the rule checks: all pass because failed tests do not break R1 at the default 95% threshold).
+Expected: total 30 tests, passed 29, failed 1, pass percentage 96.67%, 0 open Critical, 1 open High,
+recommendation **GO** (all four rules pass).
 
 ## 4. Scenario B – CONDITIONAL GO
 
-Use `sample_data/conditional_*` files. Expected: **CONDITIONAL GO** with rule R4 triggered
+Use `sample_data/moderate_test_execution.csv` and `sample_data/moderate_defects.csv`. Expected: pass
+percentage 96.67%, 4 open High defects, recommendation **CONDITIONAL GO** with only rule R4 triggered
 (open High defects above the limit of 2).
 
 ## 5. Scenario C – NO-GO
 
-Use `sample_data/nogo_*` files. Expected: **NO-GO** with R2 (open Critical defects) and R3
-(blocked tests) triggered, listed with IDs.
+Use `sample_data/high_risk_test_execution.csv` and `sample_data/high_risk_defects.csv`. Expected:
+pass percentage 80.00%, 4 open Critical defects, 3 blocked tests, recommendation **NO-GO**. Mandatory
+rules R1 (pass rate), R2 (open Critical) and R3 (blocked) fail, and R4 (4 open High, limit 2) also fails.
+Failing IDs are listed.
 
 ## 6. Scenario D – Invalid input
 

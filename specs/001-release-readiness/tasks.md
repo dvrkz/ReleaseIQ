@@ -6,7 +6,7 @@
 
 **Organization**: Phases follow plan.md Phases A–G, grouped by user story (spec.md priorities: US1–US4 and US7 are P1, US5 and US6 are P2).
 
-**Status**: `[x]` = already implemented and checked on 2026-12-08 (imports verified; `app.py` served HTTP 200). `[ ]` = remaining.
+**Status**: `[x]` = implemented and checked on 2026-12-08 (imports verified; `app.py` served HTTP 200), plus the three alternatives listed in the Status Register at the end. `[ ]` = remaining. The Status Register (2026-12-12) classifies every task.
 
 ## Format: `- [ ] T### [P?] [US?] Description with file path`
 
@@ -104,6 +104,26 @@
 - [x] T057 Create `tests/test_report.py`: PDF content, AI present/absent/failed, long and special text, no AI call, no recalculation, stale clearing
 - [x] T058 Update `tests/test_app.py` for the new state key, output counts and AI handler (`run_ai_insights`)
 
+## Phase 9c: Demo Data Generator, Phase 1 (approved amendment, FR-027 to FR-033)
+
+**Goal**: Downloadable synthetic test and defect CSVs for four scenarios, different on every click. **Independent test**: generated files pass the validators, can be loaded and analysed, and the same seed reproduces the same data.
+
+- [x] T059 Add demo limits to `src/config.py`
+- [x] T060 Create `src/demo_generator.py` (`generate_demo_data`, `validate_request`, `write_demo_csvs`, `create_demo_files`) with Healthy, Moderate Risk, High Risk and Random profiles, fresh internal seed and optional fixed seed, unique IDs and consistent modules
+- [x] T061 Update `app.py`: replace the Demo Data Generator "Coming Soon" with scenario dropdown, test and defect counts, Generate Demo Data button, status message and two `gr.File` downloads; no seed field
+- [x] T062 Create `tests/test_demo_generator.py`: schemas, four scenarios, seeds, unique IDs, row counts, loadable and analysable CSVs, temp storage outside the project, no network, UI wiring
+- [x] T063 Update `specs/001-release-readiness/` (spec FR-027 to FR-033, this plan amendment, these tasks), `README.md`, and `quickstart.md`
+
+## Phase 9d: Demo Data Generator, Phase 2 optional AI wording (approved amendment, FR-034 to FR-038)
+
+**Goal**: Optionally reword test scenarios and defect descriptions with OpenRouter without changing any number or decision. **Independent test**: with a mocked transport, valid replies change only the two text columns, every failure keeps the Python dataset, and decisions are identical.
+
+- [x] T064 Add optional `max_tokens` and `temperature` to `call_openrouter` in `src/ai_analyzer.py` (defaults unchanged) and `AI_DEMO_*` limits to `src/config.py`
+- [x] T065 Add `sanitize_ai_text`, `enrich_with_ai` and `create_demo_files(use_ai=...)` to `src/demo_generator.py`
+- [x] T066 Update `app.py`: "Generate with AI (optional)" checkbox (default off) and warning-styled fallback message
+- [x] T067 Create `tests/test_demo_generator_ai.py` (mocked): valid reply, invalid JSON, missing key, timeout, 401/403, other service errors, formula injection, offline fallback, request bounds, unchanged decisions, UI wiring
+- [x] T068 Update spec (FR-034 to FR-038), plan, tasks, quickstart and README
+
 ## Phase 10: Polish – Samples, CI, Documentation (plan Phases F–G)
 
 - [ ] T038 [P] Create synthetic sample files in `sample_data/`: `go_test_execution.csv` (20 tests, 19 Passed, 1 Failed), `go_test_execution.xlsx` (same rows), `go_current_defects.csv` (0 open Critical, 1 open High); `conditional_test_execution.csv` (19 Passed of 20), `conditional_current_defects.csv` (3 open High, 0 open Critical); `nogo_test_execution.csv` (16 Passed, 2 Failed, 2 Blocked), `nogo_current_defects.csv` (1 open Critical). IDs TC001…TC020 and BUG001…. Test: `tests/test_sample_data.py` loads each file via `load_table` and the validators with no errors, and asserts decisions GO, CONDITIONAL GO, NO-GO
@@ -151,9 +171,35 @@ Hook scripts are Python so they run unchanged on Windows PowerShell. Claude Code
 - **Increment 3**: Polish (samples, CI, README) and capstone deliverables.
 - **Stop conditions**: each phase ends with `pytest -q` passing. Never commit `.env`.
 
+## Status Register (2026-12-12)
+
+Each task is in exactly one category. Checked against the repository on 2026-12-12; no application code, tests or hooks were changed to produce this register.
+
+- **Completed (45):** T001, T002, T005 to T018, T020, T021, T024 to T028, T030, T032 to T037, T054 to T068.
+- **Satisfied by alternative implementation (3, checked):** T019, T029, T031. The behaviour is covered by tests with different names: `tests/test_risk_engine.py` (`test_all_rules_pass_gives_go`, `test_open_high_above_limit_gives_conditional_go`, `test_open_critical_and_blocked_give_no_go`, `test_pass_rate_just_below_minimum_gives_no_go`); `tests/test_ai_analyzer.py` (`test_valid_json_is_accepted`, `test_fenced_json_is_parsed`, `test_unparseable_reply_is_unusable`, `test_unknown_evidence_drops_the_item`, `test_prompt_is_capped`, `test_every_error_path_returns_an_error_result`).
+- **Deferred (0 tasks):** no task in this file has a recorded deferral. The following are deferred by `prd.md` section 7 and `spec.md` (not tasks): historical RAG / vector search, historical defect matching (Historical Defect Intelligence is a placeholder), Gmail MCP, multi-user authentication, release comparison, persistent storage. Whether CI (T040) or the evidence collection (T051 to T053) should be deferred to submission is a decision for the project owner. It has not been made here.
+- **Remaining required (20 open):**
+  - T003: create `tests/test_project_files.py::test_requirements_pins`.
+  - T004: `.gitignore` and `.env.example` exist. The test is missing. The contents of `.env.example` were not verified in this audit.
+  - T022: unexpected-error wrapper in `run_release_analysis` is not implemented.
+  - T023: `tests/test_safety.py` does not exist.
+  - T038: partly satisfied. `healthy_*`, `moderate_*` and `high_risk_*` CSVs exist and give GO, CONDITIONAL GO and NO-GO. Still required: the `go_*`, `conditional_*` and `nogo_*` files as named, the `.xlsx` variant, and `tests/test_sample_data.py`.
+  - T039: `sample_data/README.md` does not exist.
+  - T040: `.github/workflows/ci.yml` does not exist. CI is not implemented.
+  - T041: partly satisfied. `README.md` covers install, `.env`, running, uploads, AI setup, privacy and `pytest -q`. Still required: a troubleshooting section and `test_readme_sections`.
+  - T042: partly satisfied. The README has a sample-data table and the quickstart has a walkthrough, but no "Demo walkthrough" section. Test missing.
+  - T043: the 277-test suite passes. `python app.py` returning HTTP 200 was not verified in this audit.
+  - T044: `releaseiq-readiness-check` is not built. `release-test-gap-detective` is not a substitute, because its SKILL.md says it does not produce a Go/No-Go decision. Decision needed: build T044, or amend it.
+  - T045 to T048: the four standard hooks are not built. `.claude/hooks/` does not exist.
+  - T049: `.claude/settings.json` registers the SessionStart welcome hook and the PostToolUse CSV validation hook. It does not register the four hooks above.
+  - T050: partly satisfied. `.mcp.json` runs a read-only `releaseiq-files` server on `sample_data/`, pinned to 2.4.3. It differs from T050: absolute path, no `./specs`, `--read-only` added. `tests/test_capstone.py::test_mcp_config` is missing.
+  - T051 to T053: `docs/` does not exist, so the evidence files are missing.
+
+**Implemented but not traced to a task:** `.claude/skills/release-test-gap-detective/` (skill); SessionStart welcome hook and PostToolUse CSV validation hook (`scripts/validate_csv.py`, tested in `tests/test_validate_csv_hook.py`); the revised AI Risk Insights panel (main view plus a closed "View Detailed Evidence" accordion), with changes to `tests/test_app.py` and `tests/test_report.py`. The panel change is not yet in `spec.md` or the tasks. FR-008 is still met.
+
 ## Completion Summary (for `/speckit-tasks` report)
 
-- Total tasks: 58, of which 38 are implemented (`[x]`: T001, T002, T005, T006, T007, T008, T009, T010, T011, T012, T013, T014, T015, T016, T017, T018, T019, T020, T021, T024, T025, T026, T027, T028, T029, T030, T031, T032, T033, T034, T035, T036, T037, T054, T055, T056, T057, T058) and 20 remain
-- Per phase: Setup 5 · Foundational 2 · US1 5 · US2 2 · US3 3 · US4 4 · US7 2 · US5 10 · US6 4 · PDF Report 5 · Polish 6 · Capstone 10
-- Parallel opportunities: 32 tasks marked `[P]`
-- MVP scope: Phases 1–7 (the remaining work is mostly tests; the core logic already exists)
+- Total tasks: 68 (T001 to T068). Completed: 45. Satisfied by alternative (checked): 3. Deferred: 0. Open: 20, all listed under Remaining required. T038 and T050 are partly satisfied by alternatives.
+- MVP scope (Phases 1 to 7): not yet complete. T003, T004, T022 and T023 are open.
+- Phases 9b, 9c and 9d (PDF report; Demo Data Generator Phase 1 and Phase 2): all tasks completed.
+- Parallel opportunities: 32 tasks marked `[P]`.

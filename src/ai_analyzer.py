@@ -251,8 +251,13 @@ def _prompt_length(messages: list[dict]) -> int:
 # Transport: the one place that calls OpenRouter
 # ---------------------------------------------------------------------------
 
-def call_openrouter(messages: list[dict], settings: OpenRouterSettings) -> str:
-    """POST the messages and return the model's text. Raises AIError(code) on failure."""
+def call_openrouter(messages: list[dict], settings: OpenRouterSettings,
+                    max_tokens: int = AI_MAX_OUTPUT_TOKENS, temperature: float = 0.2) -> str:
+    """POST the messages and return the model's text. Raises AIError(code) on failure.
+
+    ``max_tokens`` and ``temperature`` default to the risk-insight values; the Demo Data
+    Generator passes its own smaller token budget and a higher temperature.
+    """
     if not settings.configured:
         raise AIError("missing_key")  # before any request is made
     try:
@@ -265,8 +270,8 @@ def call_openrouter(messages: list[dict], settings: OpenRouterSettings) -> str:
             json={
                 "model": settings.model,
                 "messages": messages,
-                "max_tokens": AI_MAX_OUTPUT_TOKENS,
-                "temperature": 0.2,
+                "max_tokens": max_tokens,
+                "temperature": temperature,
             },
             timeout=AI_TIMEOUT_SECONDS,
         )
