@@ -62,7 +62,7 @@ Create a `.env` file in the project root (copy from `.env.example`) and set:
 
 ```ini
 OPENROUTER_API_KEY=your_key_here
-OPENROUTER_MODEL=openai/gpt-4o-mini   # optional; this is the default
+OPENROUTER_MODEL=openai/gpt-6-luna-pro   # optional; this is the default
 ```
 
 `.env` is git-ignored. Real environment variables take priority over the file. Never commit your key, and the key is never shown in the UI or written to logs.

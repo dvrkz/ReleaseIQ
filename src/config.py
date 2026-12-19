@@ -48,7 +48,7 @@ RAG_MAX_CURRENT_DEFECTS = 30  # embed at most this many unresolved current defec
 
 # ---- OpenRouter ----------------------------------------------------------
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
-DEFAULT_OPENROUTER_MODEL = "openai/gpt-4o-mini"
+DEFAULT_OPENROUTER_MODEL = "openai/gpt-6-luna-pro"
 OPENROUTER_TIMEOUT_SECONDS = 60
 
 # ---- AI request limits (see specs/001-release-readiness/contracts/ai-analysis.md) ----
